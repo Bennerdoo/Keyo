@@ -1,0 +1,17 @@
+{
+  "roomId": "photon-722",
+  "updatedAt": "2026-03-30T13:06:38.594Z",
+  "crdt": {
+    "nodes": [
+      {
+        "id": {
+          "clock": -1,
+          "siteId": "__head__"
+        },
+        "char": null,
+        "deleted": false,
+        "nextId": null
+      }
+    ]
+  }
+}

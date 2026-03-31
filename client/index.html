@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Keyo — Real-time collaborative text editor powered by WebSockets and CRDTs. Edit together with 500+ users, see live cursors and presence." />
+  <title>Keyo — Real-Time Collaborative Editor</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  JOIN SCREEN                                            -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="join-screen">
+
+  <div class="join-brand">
+    <h1>Keyo</h1>
+    <p>Real-time collaborative editing — powered by CRDTs</p>
+  </div>
+
+  <form id="join-form" autocomplete="off">
+    <div id="knob-container">
+      <!-- The Central Dial -->
+      <div id="knob"></div>
+
+      <!-- Orbital Input Groups -->
+      <div class="field-group" id="group-name">
+        <label for="name-input">User Name / ID</label>
+        <input id="name-input" type="text" placeholder="e.g. Atlas" maxlength="32" required />
+      </div>
+
+      <div class="field-group" id="group-room">
+        <label for="room-input">Room Identifier</label>
+        <input id="room-input" type="text" placeholder="e.g. aurora-689" maxlength="64" required />
+      </div>
+
+      <button class="btn-primary" type="submit" id="join-btn">
+        Initialize ↓
+      </button>
+    </div>
+  </form>
+
+  <div class="join-features">
+    <div class="feat-pill">+ Live Cursors</div>
+    <div class="feat-pill">+ RGA CRDT</div>
+    <div class="feat-pill">+ 500+ Nodes</div>
+    <div class="feat-pill">+ Persistence</div>
+    <div class="feat-pill">+ Autoreconnect</div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!--  EDITOR SCREEN                                         -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="editor-screen" style="display:none">
+
+  <!-- Top bar -->
+  <div id="topbar">
+    <span class="topbar-logo">Keyo</span>
+
+    <div class="room-badge">
+      <span class="room-hash">#</span>
+      <span id="room-id-display">…</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div id="status-indicator">
+      <span id="status-dot" class="status-dot disconnected"></span>
+      <span id="status-text">Connecting…</span>
+    </div>
+
+    <button class="btn-share" id="share-btn">
+      SHARE_LINK
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div id="body">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Online</div>
+        <ul id="presence-list"></ul>
+      </div>
+
+      <div class="sidebar-stats">
+        <div class="stat-row">
+          <span class="label">Users</span>
+          <span id="user-count" class="stat-val">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Characters</span>
+          <span id="char-count" class="stat-val">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Room</span>
+          <span id="room-id-display-bar" class="stat-val" style="font-family:var(--font-mono);font-size:0.7rem">—</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Editor area -->
+    <main id="editor-area">
+      <div class="editor-toolbar">
+        <span class="toolbar-title">Collaborative document — edits sync in real time</span>
+      </div>
+
+      <div id="editor-wrap">
+        <textarea
+          id="editor"
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="Start typing… others will see your changes instantly."
+          aria-label="Collaborative editor"
+        ></textarea>
+
+        <!-- Remote cursor overlay (absolutely positioned over textarea) -->
+        <div id="cursor-overlay" aria-hidden="true"></div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Status bar -->
+  <div id="statusbar">
+    <div class="statusbar-item">
+      <span class="label">Algorithm:</span> RGA CRDT
+    </div>
+    <div class="statusbar-item">
+      <span class="label">Transport:</span> WebSocket
+    </div>
+    <div class="statusbar-item">
+      <span class="label">Persistence:</span> JSON on disk
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast container -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- Scripts (order matters: dependencies first) -->
+<script src="/crdt.js"></script>
+<script src="/ws-client.js"></script>
+<script src="/cursors.js"></script>
+<script src="/app.js"></script>
+
+</body>
+</html>
